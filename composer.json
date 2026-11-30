@@ -1,5 +1,5 @@
 {
-  "name": "entropost/entropost-php",
+  "name": "entro314labs/entropost",
   "description": "Client for the Entropost transactional email API, with a Laravel mail transport",
   "type": "library",
   "keywords": [

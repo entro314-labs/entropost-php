@@ -4,7 +4,7 @@ A client for the Entropost transactional email API, with a Laravel mail transpor
 newer.
 
 ```sh
-composer require entropost/entropost-php
+composer require entro314labs/entropost
 ```
 
 Requests go through any PSR-18 HTTP client, found with `php-http/discovery`. If the project has
