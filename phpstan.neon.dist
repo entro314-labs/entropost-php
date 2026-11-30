@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    # The SDK checks its callers' arrays at run time, so the documented shapes
+    # are not taken as already guaranteed.
+    treatPhpDocTypesAsCertain: false

@@ -1,0 +1,75 @@
+{
+  "name": "entropost/entropost-php",
+  "description": "Client for the Entropost transactional email API, with a Laravel mail transport",
+  "type": "library",
+  "keywords": [
+    "email",
+    "transactional-email",
+    "entropost",
+    "laravel",
+    "mailer",
+    "webhooks"
+  ],
+  "homepage": "https://entropost.com",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Entro314",
+      "homepage": "https://entropost.com"
+    }
+  ],
+  "support": {
+    "source": "https://github.com/entro314-labs/entropost-php",
+    "issues": "https://github.com/entro314-labs/entropost-php/issues"
+  },
+  "require": {
+    "php": "^8.2",
+    "php-http/discovery": "^1.20",
+    "psr/http-client": "^1.0",
+    "psr/http-factory": "^1.1",
+    "psr/http-message": "^1.1 || ^2.0"
+  },
+  "require-dev": {
+    "guzzlehttp/guzzle": "^7.9 || ^8.0",
+    "illuminate/config": "^11.0 || ^12.0 || ^13.0",
+    "illuminate/mail": "^11.0 || ^12.0 || ^13.0",
+    "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^11.5",
+    "symfony/mailer": "^7.0 || ^8.0"
+  },
+  "suggest": {
+    "guzzlehttp/guzzle": "A PSR-18 HTTP client (or install symfony/http-client with nyholm/psr7)",
+    "illuminate/mail": "For the entropost Laravel mailer (Entropost\\Laravel\\EntropostServiceProvider)",
+    "symfony/mailer": "For Entropost\\Laravel\\EntropostTransport outside Laravel"
+  },
+  "autoload": {
+    "psr-4": {
+      "Entropost\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Entropost\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Entropost\\Laravel\\EntropostServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": false
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
