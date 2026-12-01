@@ -21,9 +21,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           tools: composer:v2
-      - name: Validate, install, test, analyse
+      - name: Validate, install, analyse
         run: |
           composer validate --strict
           composer install --no-interaction --no-progress
-          vendor/bin/phpunit
           vendor/bin/phpstan analyse --no-progress

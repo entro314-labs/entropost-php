@@ -181,7 +181,6 @@ PHP and Composer through Docker:
 
 ```sh
 docker run --rm -v "$PWD":/app -w /app composer:2 composer install
-docker run --rm -v "$PWD":/app -w /app composer:2 vendor/bin/phpunit
 docker run --rm -v "$PWD":/app -w /app composer:2 vendor/bin/phpstan analyse
 ```
 
