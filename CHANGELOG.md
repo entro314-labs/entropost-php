@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `Webhook::verify` knows `email.received`, the mail that reaches a hosted mailbox: the event's `$data`
+  is a `ReceivedEmailData` with its `ReceivedAttachment` list. Before, such a delivery was refused as
+  not an event.
+
+### Changed
+
+- `WebhookEvent::$data` is `WebhookEventData|ReceivedEmailData`. Code checked by PHPStan or Psalm tells
+  them apart with `instanceof` before it reads a send's own fields.
+
 ### Removed
 
 - Automated test suite (PHPUnit), its test-only dev dependencies (`phpunit/phpunit`, `guzzlehttp/guzzle`, `illuminate/config`), and the CI test step.

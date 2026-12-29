@@ -103,6 +103,7 @@ whose timestamp is more than five minutes from now (the fourth argument, in seco
 
 ```php
 use Entropost\Exceptions\WebhookVerificationException;
+use Entropost\ReceivedEmailData;
 use Entropost\Webhook;
 
 try {
@@ -113,6 +114,9 @@ try {
 
 if ($event->type === 'email.bounced') {
     // $event->data->recipient, $event->data->dsn, $event->data->detail, $event->data->tags
+}
+if ($event->data instanceof ReceivedEmailData) { // 'email.received': mail that reached your mailbox
+    // $event->data->recipients, $event->data->from, $event->data->text, $event->data->attachments
 }
 ```
 

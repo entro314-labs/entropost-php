@@ -9,14 +9,15 @@ use Entropost\Internal\Fields;
 
 /**
  * The body of a webhook delivery: an event (`$type`, such as `email.bounced`)
- * about one send.
+ * about one send, or `email.received`, about mail that reached a hosted
+ * mailbox, whose `$data` is a `ReceivedEmailData`.
  */
 final class WebhookEvent
 {
     public function __construct(
         public readonly string $type,
         public readonly DateTimeImmutable $createdAt,
-        public readonly WebhookEventData $data,
+        public readonly WebhookEventData|ReceivedEmailData $data,
     ) {
     }
 
@@ -27,10 +28,15 @@ final class WebhookEvent
      */
     public static function fromArray(array $data): self
     {
+        $type = Fields::string($data, 'type');
+        $subject = Fields::object($data, 'data');
+
         return new self(
-            Fields::string($data, 'type'),
+            $type,
             Fields::time($data, 'created_at'),
-            WebhookEventData::fromArray(Fields::object($data, 'data')),
+            $type === 'email.received'
+                ? ReceivedEmailData::fromArray($subject)
+                : WebhookEventData::fromArray($subject),
         );
     }
 }
